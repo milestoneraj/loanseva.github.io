@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Registration Confirmation{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reg_confirmation.css') }}">
+{% endblock %}
+{% block content %}
+    <h1>Registration Successful!</h1>
+    <p>Your registration has been completed successfully. Thank you for choosing us.</p>
+    <div class="conf-form-link">
+        <a href="{{ url_for('list_borrowings') }}" class="form-links">View Registered Customer</a>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

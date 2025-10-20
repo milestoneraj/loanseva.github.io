@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block title %}Payment Confirmation{% endblock %}
+{% block head %}
+{{ super() }}
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/payment_confirmation.css') }}">
+{% endblock %}
+{% block content %}
+    <div class="section">
+        <span class="thanks-note">Thank you {{borrowing_details.customer_name}}! Your Payment is received.</span>
+         <hr class="separator">
+       <h2 class="receipt"><strong>Payment Receipt</strong></h2>
+    </div>
+    <div class="section">
+        <hr class="separator">
+        <p>Customer name: <strong>{{ borrowing_details.customer_name }}</strong></p>
+        <p>Loan ID: <strong>{{ borrowing_details._id }}</strong></p>
+        <p>Payment amount: <strong>₹{{ borrowing_details.last_amount_paid }}</strong></p>
+        <p>Concession amount: <strong>₹{{ borrowing_details.last_discount }}</strong></p>
+    </div>
+    <hr class="separator">
+    <div class="section">
+        <span class="updated-details">Loan details have been updated and mentioned below,</span>
+        <p>Loan Principal: <strong>₹{{ borrowing_details.borrowing_amount }}</strong></p>
+        <p>Revised Principal: <strong>₹{{ borrowing_details.revised_borrowing }}</strong></p>
+        <p>Monthly Interest: <strong>{{ borrowing_details.interest_percentage }} %</strong></p>
+        <p>Past Interest Due: <strong>₹{{ borrowing_details.past_interest_due }}</strong></p>
+        <p>Delinquent Amount: <strong>₹{{ borrowing_details.delinquent_amount }}</strong></p>
+        <p>Minimum Amount Due: <strong>₹{{ borrowing_details.minimum_payment_due }}</strong></p>
+        <p>Total Amount Due: <strong>₹{{ borrowing_details.total_amount_to_pay }}</strong></p>
+        <p>Payment Due Date: <strong>{% if borrowing_details.payment_due_date %}
+                                {{ borrowing_details.get('payment_due_date').strftime('%d %b, %Y') }}
+                                {% else %}
+                                01/01/0001
+                                {% endif %}</strong></p>
+    </div>
+    <hr class="separator">
+    <div class="buttons">
+        <a href="{{ url_for('customer_borrowing_details', customer_id=borrowing_details.customer_id) }}" class="btn left-btn">Customer information page</a>
+        <a href="{{ url_for('list_customers') }}" class="btn right-btn">View Registered Customers</a>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/payment_confirmation.js') }}"></script>
+</body>
+</html>
+{% endblock %}

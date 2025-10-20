@@ -1,0 +1,59 @@
+ {% extends "layout.html" %}
+{% block title %}New Borrowing{% endblock %}
+{% block head %}
+{{ super() }}
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_borrowing.css') }}">
+{% endblock %}
+{% block content %}
+    <h1>{{ customer.name }}</h1>
+    <form method="POST" class="form" id="loanForm">
+        <div class="section">
+            <label for="borrowing_amount">Borrowing Amount</label>
+            <input type="number" name="borrowing_amount" id="borrowing_amount" placeholder="Loan amount requested" step="100" max="100000" oninput="calculateLoanDetails()">
+        </div>
+        <div class="section inline-group">
+            <label for="interest_percentage">Interest Percentage</label>
+            <input type="number" name="interest_percentage" id="interest_percentage" required value="10" min="0" max="100" oninput="calculateLoanDetails()">
+            <label for="period">per</label>
+            <select name="period" id="period" onchange="calculateLoanDetails()">
+                <option value="month">Month</option>
+                <option value="year">Year</option>
+            </select>
+        </div>
+        <div class="section">
+            <label for="borrowing_date">Borrowing Date</label>
+            <input type="date" name="borrowing_date" id="borrowing_date" value="{{ current_date }}" required onchange="calculateLoanDetails()">
+        </div>
+        <div class="section">
+            <label for="minimum_payment_due">Minimum Amount to be Paid by Due Date</label>
+            <input type="text" name="minimum_payment_due" id="minimum_payment_due" readonly>
+        </div>
+        <div class="section">
+            <label for="total_amount_to_pay">Total Outstanding Amount to be Paid by Due Date</label>
+            <input type="text" name="total_amount_to_pay" id="total_amount_to_pay" readonly>
+        </div>
+        <div class="section">
+            <label for="payment_due_date">Payment Due Date</label>
+            <input type="text" name="payment_due_date" id="payment_due_date" readonly>
+        </div>
+        <div class="section">
+            <button type="button" id="processLoanBtn">Process the Loan</button>
+        </div>
+        <input type="hidden" name="confirm" id="confirmInput">
+    </form>
+    <div class="buttons">
+        <a href="{{ url_for('customer_borrowing_details', customer_id=customer._id) }}" class="btn left-btn">Customer information page</a>
+    </div>
+</div>
+<div id="confirmationPopup" class="popup">
+    <div class="popup-content">
+        <p>Are you sure to continue?</p>
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/new_borrowing.js') }}" defer></script>
+</body>
+</html>
+{% endblock %}

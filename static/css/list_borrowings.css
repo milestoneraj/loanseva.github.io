@@ -1,0 +1,235 @@
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  width: 100%;
+  padding: 20px;
+  margin-top: 100px; /* Adjust for fixed ribbon */
+}
+
+
+h2 {
+  text-align: center;
+  color: #4aa4ce;
+  margin-bottom: 20px;
+}
+
+.customer-list {
+  margin-top: 20px;
+}
+
+.customer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.left-column {
+    flex: 1; /* Takes up available space on the left */
+}
+
+.right-column {
+    flex: 1; /* Takes up available space on the right */
+    text-align: right;
+    margin-left: 25%;
+    align-items: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.right-column p {
+    margin: 3px 0; /* Ensures Guardian Name and Phone appear on separate lines */
+}
+
+.left-column a {
+    color: black;
+    text-decoration: none; /* Removes underline */
+}
+
+.left-column a:hover {
+    color: blue; /* Keeps text color black on hover */
+}
+
+.guardian_name,
+.phone {
+  text-align: left; /* Align them properly */
+  margin-top: 5px;  /* Add some spacing between the lines */
+}
+/* Customer Card Styling */
+/* Default .customer-card styles */
+.customer-card {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+/* Status-specific styles */
+.customer-card.delinquent {
+  background: linear-gradient(180deg, #ff6ab0, #ffc3eb, #ff6ab0);
+  border: 1px solid #ff6ab0;
+}
+
+.customer-card.delinquent:hover {
+  background: linear-gradient(160deg, #ffc3eb, #ff6ab0, #ffc3eb);
+  box-shadow: 0 4px 12px #ffc3eb;
+  border: 1px solid #ffc3eb;
+}
+
+.customer-card.overdue {
+  background: linear-gradient(180deg, #fff04b, #fffac4, #fff04b);
+  border: 1px solid #fff04b;
+}
+
+.customer-card.overdue:hover {
+  background: linear-gradient(160deg, #fffac4, #fff04b, #fffac4);
+  box-shadow: 0 4px 12px #fffac4;
+  border: 1px solid #fffac4;
+}
+
+.customer-card.active {
+  background: linear-gradient(180deg, #6f6aff, #cccaffd9, #6f6aff);
+  border: 1px solid #6f6aff;
+}
+
+.customer-card.active:hover {
+  background: linear-gradient(160deg, #d2ebff, #6f6aff, #d2ebff);
+  box-shadow: 0 4px 12px rgba(205, 202, 255, 0.955);
+  border: 1px solid #cec1f9ed;
+}
+
+.customer-card.fullyPaid {
+  background: linear-gradient(180deg, #399847, #caffd9, #399847);
+  border: 1px solid #399847;
+}
+
+.customer-card.fullyPaid:hover {
+  background: linear-gradient(160deg, #d2ffdd, #399847, #d2ffdd);
+  box-shadow: 0 4px 12px rgba(106, 255, 128, 0.6);
+  border: 1px solid #aaffb1;
+}
+
+
+.customer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.customer-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #202020;
+}
+
+.customer-header h5 {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.customer-header p {
+  margin: 0px 10px 0px 0px;
+  font-size: 14px;
+  color: #202020;
+}
+
+.arrow {
+  font-size: 18px;
+  color: #3a3a3a;
+}
+
+/* Loan Numbers */
+.loan-numbers {
+  margin-top: 10px;
+}
+
+.loan-card {
+  background: linear-gradient(135deg, #f1f9ff, #c4c4c4, #ffffff);
+  border: 1px solid #8989899a;
+  margin-top: 5px;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.loan-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #383047e8;
+  cursor: pointer;
+}
+
+/* Loan Details */
+.loan-details {
+  background-color: #ffffff;
+  padding: 10px;
+  border-left: 4px solid #006eff;
+  margin-top: 5px;
+  border-radius: 6px;
+  transition: height 0.3s ease;
+}
+
+.loan-details p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #616161;
+}
+
+.hidden {
+  display: none;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns for larger screens */
+  column-gap: 10px;
+  row-gap: 0px;
+}
+
+.details-grid p {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #bbbbbb, #f1f9ff, #bbbbbb);
+  padding: 8px;
+  border-radius: 3px;
+}
+
+.details-grid p strong {
+  flex: 1;
+  text-align: left; /* Align label to the left */
+}
+
+.details-grid p span {
+  text-align: right; /* Align value to the right */
+}
+
+@media (max-width: 992px) {
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for medium screens */
+  }
+  .details-grid {
+    row-gap: 0px;
+  }
+      .right-column {
+        text-align: left;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 640px) {
+  .details-grid {
+    grid-template-columns: 1fr; /* 1 column for small screens */
+    row-gap: 0px;
+  }
+  .customer-header h3 {
+    font-size: 14px;
+  }
+  .customer-header p {
+    font-size: 11px;
+  }
+  .loan-card p {
+    font-size: 13px;
+  }
+  }

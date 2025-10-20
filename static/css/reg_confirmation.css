@@ -1,0 +1,61 @@
+.container {
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    margin-top: 80px; /* Adjust for fixed ribbon */
+}
+
+.container h1 {
+    color: rgba(35, 177, 76, 0.773);
+}
+
+.container p {
+    margin-bottom: 30px;
+    font-size: 16px;
+    text-align:center;
+    color: rgba(107, 212, 177, 0.741);
+}
+
+.form-links {
+    display: inline-block;
+    background-color: #6827ffe6;
+    color: #ffffffe6;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background 0.3s ease;
+    font-size: 15px; /* Adjust font size if needed */
+    text-align: center; /* Center text inside the button */
+}
+
+.form-links:hover {
+    background-color: #5f1ed7;
+    color: #fbce29;
+}
+
+
+.logo1 {
+    height: 150px;
+    padding: 20px;
+    width: 80%; /* Adjust logo width for responsiveness */
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        max-width: 80%;
+        margin: auto;
+        align-items: center;
+        margin-top: 100px; /* Further adjusted margin for very small screens */
+    }
+
+    h1 {
+        font-size: calc(1rem + 1vw);
+    }
+
+
+    .container p {
+        font-size: calc(0.7rem + 0.5vw);
+    }
+}

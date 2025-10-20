@@ -1,0 +1,260 @@
+{% extends "layout.html" %}
+{% block title %}Customer Borrowing Details{% endblock %}
+{% block head %}
+{{ super() }}
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cust_borrowing_details.css') }}">
+{% endblock %}
+{% block content %}
+    <h1>{{ customer.name }}'s Loan Book</h1>
+    <h4>ID: {{ customer._id}}</h4>
+        <input type="hidden" id="customer_id" value="{{ customer._id }}">
+        <input type="hidden" id="customer_name" value="{{ customer.name }}">
+        <div class="list-customer-documents">
+            <button class="view-customer-doc" id="list-customer-documents">Document List</button>
+            <div class="document-section" style="display: none;">
+                <ul class="file-list"></ul>
+            </div>
+        </div>
+        <div class="borrower-details">
+            <h2>Borrower Details</h2>
+            <form id="uploadForm" enctype="multipart/form-data" >
+                <div class="customer-attachments">
+                    <div class="attachment-logo">
+                        <label for="attachment">
+                            <img src="{{ url_for('static', filename='media/attachment_icon.png') }}" alt="Attachment Icon" class="attachment-icon">
+                        </label>
+                        <input type="file" id="attachment" name="file" style="display: none;" onchange="displayCustomerFileName(this)">
+                        <div class="filename">
+                            <span class="file-name" id="file-name">Add file here...</span> <!-- Span to display file name -->
+                        </div>
+                        <button type="button" class="uploadButton" id="uploadBtn" style="background: none; border: none; padding: 0;" onclick="uploadFile()">
+                            <img src="{{ url_for('static', filename='media/upload.png') }}" alt="Upload Icon" class="upload-icon">
+                        </button>
+                    </div>
+                    <div class="upload-status" id="upload-status"></div> <!-- Placeholder for the status message -->
+                </div>
+            </form>
+            <table class="borrower-details-table">
+                <tr>
+                    <td class="field">Registration Date</td>
+                    <td class="colon">:</td>
+                    <td>{% if customer.registration_date %}
+                        {{ customer.registration_date.strftime('%d %b, %Y') }}
+                        {% else %}
+                        01/01/0001
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="field">Date of Birth</td>
+                    <td class="colon">:</td>
+                    <td>{% if customer.registration_date %}
+                        {{ customer.dob.strftime('%d %b, %Y') }}
+                        {% else %}
+                        01/01/0001
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="field">Guardian Name</td>
+                    <td class="colon">:</td>
+                    <td>{{ customer.guardian_name }}</td>
+                </tr>
+                <tr>
+                    <td class="field">Phone no.</td>
+                    <td class="colon">:</td>
+                    <td>{{ customer.phone }}</td>
+                </tr>
+                <tr>
+                    <td class="field">Email ID</td>
+                    <td class="colon">:</td>
+                    <td>{{ customer.email }}</td>
+                </tr>
+                <tr>
+                    <td class="field">Address</td>
+                    <td class="colon">:</td>
+                    <td>{{ customer.address }}, {{ customer.pin }}, {{ customer.city }}, {{ customer.state }}, {{ customer.country }}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="borrowing-details">
+            <h2>Borrowing Details</h2>
+            <table class="borrowing-details-table">
+                <tr>
+                    <td class="field">Status</td>
+                    <td class="colon">:</td>
+                    <td>{{ customer.status }}</td>
+                </tr>
+                <tr>
+                    <td class="field">Outstanding Amount</td>
+                    <td class="colon">:</td>
+                    <td>₹{{ customer.total_unsettled_borrowing }}</td>
+                </tr>
+                <tr>
+                    <td class="field">Number of Loans taken</td>
+                    <td class="colon">:</td>
+                    <td>{{ customer.number_of_loan_taken }}</td>
+                </tr>
+                <tr>
+                    <td class="field">Number of active Loans</td>
+                    <td class="colon">:</td>
+                    <td>{{ customer.number_of_active_loans }}</td>
+                </tr>
+                <tr>
+                    <td class="field">Last Borrowing Date</td>
+                    <td class="colon">:</td>
+                    <td>{% if customer.last_borrowing_date %}
+                        {{ customer.last_borrowing_date.strftime('%d %b, %Y') }}
+                        {% else %}
+                        01/01/0001
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="field">Last Payment Date</td>
+                    <td class="colon">:</td>
+                    <td>{% if customer.last_payment_date %}
+                        {{ customer.last_payment_date.strftime('%d %b, %Y') }}
+                        {% else %}
+                        01/01/0001
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+            <div class="section-button">
+                <a class="button" id="view-payment" href="{{ url_for('list_payments_customer_table', customer_id=customer._id) }}">Previous Payment Details</a>
+                <a class="button" id="new-loan" href="{{ url_for('new_borrowing', customer_id=customer._id) }}">Take New Loan from us</a>
+            </div>
+        </div>
+        <div class="loan-container">
+            <h2>Loan Details</h2>
+            {% if borrowing_details|length == 0 %}
+                <p>No loans found.</p>
+            {% else %}
+                {% for loan in borrowing_details %}
+                <div class="loan-details {{ 'delinquent' if loan.loan_status == 'Active-Delinquent' else 'overdue' if loan.loan_status == 'Active-Overdue' else 'active' if loan.loan_status == 'Active' else 'fullyPaid' if loan.loan_status.startswith('Fully Paid') else '' }}">
+                    <h2><strong>{{ loan.get('_id', '') }} - </strong>{{ loan.get('loan_status', '') }}</h2>
+                    <form id="uploadForm_{{ loop.index }}" enctype="multipart/form-data" >
+                        <div class="loan-attachments">
+                            <div class="attachment-logo">
+                                <label for="attachment_{{ loop.index }}">
+                                    <img src="{{ url_for('static', filename='media/attachment_icon.png') }}" alt="Attachment Icon" class="attachment-icon">
+                                </label>
+                                <input type="file" id="attachment_{{ loop.index }}" name="file" style="display: none;" onchange="displayFileName(this)">
+                                <div class="filename">
+                                    <span class="file-name" id="file-name-{{ loop.index }}">Add file here...</span> <!-- Span to display file name -->
+                                </div>
+                                <button type="button" class="uploadButton" id="uploadBtn_{{ loop.index }}" style="background: none; border: none; padding: 0;" onclick="uploadLoanFile({{ loop.index }})">
+                                    <img src="{{ url_for('static', filename='media/upload.png') }}" alt="Upload Icon" class="upload-icon">
+                                </button>
+                            </div>
+                            <div class="upload-status" id="upload-status-{{ loop.index }}"></div> <!-- Placeholder for the status message -->
+                        </div>
+                    </form>
+                    <table id="loan_table_{{ loop.index }}">
+                       <tr>
+                            <td class="field">Borrowing Date</td>
+                            <td class="colon">:</td>
+                            <td>{% if loan.borrowing_date %}
+                                {{ loan.get('borrowing_date').strftime('%d %b, %Y') }}
+                                {% else %}
+                                01/01/0001
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="field">Principal Amount</td>
+                            <td class="colon">:</td>
+                            <td>₹{{ loan.get('borrowing_amount', '0.00') }}</td>
+                        </tr>
+                        <tr>
+                            <td class="field">Interest Percentage</td>
+                            <td class="colon">:</td>
+                            <td>{{ loan.get('interest_percentage', '0.00') }} % per month</td>
+                        </tr>
+                        {% if loan.get('total_amount_to_pay', 0.00) > 0.00 %}
+                        <tr>
+                            <td class="field">Revised Principal Amount</td>
+                            <td class="colon">:</td>
+                            <td>₹{{ loan.get('revised_borrowing', '0.00') }}</td>
+                        </tr>
+                        <tr>
+                            <td class="field">Payment Due Date</td>
+                            <td class="colon">:</td>
+                            <td>{% if loan.payment_due_date %}
+                                {{ loan.get('payment_due_date').strftime('%d %b, %Y') }}
+                                {% else %}
+                                01/01/0001
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="field">Current Interest Amount</td>
+                            <td class="colon">:</td>
+                            <td>₹{{ loan.get('current_interest_amount', '0.00') }}</td>
+                        </tr>
+                        <tr>
+                            <td class="field">Past Interest Due</td>
+                            <td class="colon">:</td>
+                            <td>₹{{ loan.get('past_interest_due', '0.00') }}</td>
+                        </tr>
+                        <tr>
+                            <td class="field">Delinquent Amount</td>
+                            <td class="colon">:</td>
+                            <td>₹{{ loan.get('delinquent_amount', '0.00') }}</td>
+                        </tr>
+                        <tr>
+                            <td class="field">Minimum Amount to Pay</td>
+                            <td class="colon">:</td>
+                            <td class="minimum-pay"><strong>₹{{ loan.get('minimum_payment_due', '0.00') }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="field">Full Amount to Pay</td>
+                            <td class="colon">:</td>
+                            <td class="full-amount-to-pay"><strong>₹{{ loan.get('total_amount_to_pay', '0.00') }}</strong></td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                    {% if loan.get('total_amount_to_pay', 0.00) > 0.00 %}
+                    <form method="POST" class="paymentForm" id="paymentForm_{{ loop.index }}">
+                        <div class="section">
+                            <label for="amount_paid_{{ loop.index }}">Payment amount:</label>
+                            <input type="text" name="amount_paid" id="amount_paid_{{ loop.index }}" value="0.00" required>
+                        </div>
+                        <div class="section">
+                            <label for="discount_{{ loop.index }}">Discount Applied:</label>
+                            <input type="text" name="discount" id="discount_{{ loop.index }}" value="0.00" required>
+                        </div>
+                        <div class="section">
+                            <button type="button" class="processPaymentBtn" data-loan-index="{{ loop.index }}">Pay</button>
+                        </div>
+                        <input type="hidden" name=loan_id id="loan_id_{{ loop.index }}" value="{{ loan._id }}">
+                        <input type="hidden" id="confirmInput_{{ loop.index }}" name="confirmInput">
+                        <input type="hidden" id="paymentSuccessful_{{ loop.index }}" name="paymentSuccessful">
+                    </form>
+                    {% else %}
+                    {% endif %}
+                    <div class="view-documents">
+                        <button class="view-loan-doc" id="viewDocumentsBtn_{{ loan._id }}">View Documents</button>
+                        <div class="document-section" style="display: none;">
+                            <ul class="file-list"></ul>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+            <a class="link" href="{{ url_for('list_borrowings') }}">View Registered Customers</a>
+    </div>
+    <div class="popup" id="confirmationPopup">
+        <div class="popup-content">
+            <p>Do you want to confirm the payment?</p>
+            <button id="confirmBtn">Confirm</button>
+            <button id="cancelBtn">Cancel</button>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/cust_borrowing_details.js') }}"></script>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,211 @@
+.container {
+    padding: 20px 50px;
+    max-width: 1300px;
+    width: 100%;
+    margin-top: 100px; /* Adjust for fixed ribbon */
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 30px;
+    color: #4aa4ce;
+    text-align: center;
+}
+
+/* Container styling for the table */
+.table-container {
+    background: rgba(76, 144, 126, 0.9);
+    border-radius: 10px;
+    margin: 20px 0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    max-height: 400px; /* Adjust height as needed */
+    overflow-y: auto;  /* Enables vertical scrolling */
+    overflow-x: auto;  /* Enables horizontal scrolling if needed */
+}
+
+/* Hover effect on container */
+.table-container:hover {
+    box-shadow: 0 4px 20px rgb(3, 199, 45);
+}
+
+/* Custom scrollbar */
+.table-container::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Styling the table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #273835ed;
+    margin-top: 10px; /* Smaller margin for compact look */
+    table-layout: auto;
+    word-wrap: break-word; /* Ensure long text wraps within the cell */
+    margin: 0; /* Remove margin to ensure no gap above thead */
+}
+
+/* Sticky header styling */
+thead {
+    background: #163936ec;
+    color: #a3d8c9f3;
+    position: sticky;
+    top: 0;
+    z-index: 3; /* Ensure the header stays above the scrolling content */
+}
+
+thead th {
+    top: 0;
+    position: sticky;
+    padding: 8px 10px; /* Less padding for tighter cells */
+    text-align: center;
+    font-size: 13px; /* Smaller font size for compact look */
+    z-index: 4;
+    white-space: nowrap;
+}
+
+/* Styling table rows */
+tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0);
+}
+
+tbody td {
+    font-size: 13px;
+    padding: 10px 6px; /* Tighter cell padding for compact table */
+    line-height: 1.4; /* Decreased line-height for less space between rows */
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Alternating row background */
+tbody tr:nth-child(even) {
+    background: rgba(105, 180, 165, 0.604);
+}
+
+/* Hover effect for rows */
+tbody tr:hover {
+    background: rgba(161, 223, 201, 0.717);
+    cursor: default;
+}
+
+.active-status {
+    color: #28a745;
+}
+
+.inactive-status {
+    color: #dc3545;
+}
+
+.customer-row {
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.customer-row:hover {
+    background: rgba(161, 223, 201, 0.717);
+}
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+    .container {
+        padding: 20px 30px;
+    }
+
+    h2 {
+        font-size: calc(1rem + 0.5vw);
+    }
+    p{
+            font-size: calc(0.7rem + 0.5vw);
+    }
+
+    thead th, tbody td {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        padding: 15px 20px;
+        margin-top: 80px;
+    }
+
+    h2 {
+        font-size: calc(1rem + 0.5vw);
+    }
+    p{
+            font-size: calc(0.7rem + 0.5vw);
+    }
+
+    thead th, tbody td {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin-top: 80px;
+    }
+
+    h2 {
+        font-size: calc(1rem + 0.5vw);
+    }
+    p{
+            font-size: calc(0.7rem + 0.5vw);
+    }
+
+    thead th, tbody td {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 10px;
+        margin-top: 90px;
+    }
+
+    h2 {
+        font-size: calc(1rem + 0.5vw);
+    }
+    p{
+            font-size: calc(0.7rem + 0.5vw);
+    }
+
+    thead th, tbody td {
+        font-size: 11px;
+        padding: 5px 6px;
+    }
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding: 10px 5px;
+        margin-top: 100px;
+
+    }
+
+    h2 {
+        font-size: calc(1rem + 0.5vw);
+    }
+    p{
+            font-size: calc(0.7rem + 0.5vw);
+    }
+
+    thead th, tbody td {
+        font-size: 10px;
+        padding: 4px 5px;
+    }
+}

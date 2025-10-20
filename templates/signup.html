@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='media/logo.png') }}" alt="Loan Seva Logo" class="logo">
+    </div>
+    <div class="container">
+            <h2>Admin Sign Up</h2>
+            <form method="POST" action="{{ url_for('signup') }}">
+                <div class="form-group">
+                    <label for="firstName">First Name<span class="required-asterisk">*</span></label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="middleName">Middle Name</label>
+                    <input type="text" id="middleName" name="middleName" placeholder="Optional">
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name<span class="required-asterisk">*</span></label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender<span class="required-asterisk">*</span></label>
+                    <div class="radio-group">
+                        <input type="radio" name="gender" id="male" value="Male">
+                        <label for="male">Male</label>
+                        <input type="radio" name="gender" id="female" value="Female">
+                        <label for="female">Female</label>
+                        <input type="radio" name="gender" id="other" value="Other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number<span class="required-asterisk">*</span></label>
+                    <input type="text" id="phone" name="phone" pattern="\d{10}" maxlength="10" value="9999999999" placeholder="10 digit mobile number" required>
+                    <div class="error" id="phoneError"></div>
+                </div>
+                <div class="phone_otp">
+                    <button type="button" class="sendOtpBtn" id="sendOtpBtn">Send OTP</button>
+                    <input type="text" id="otp" name="otp" placeholder="Enter OTP*">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email<span class="required-asterisk">*</span></label>
+                    <input type="text" id="email" name="email" placeholder="Email/Username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password<span class="required-asterisk">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password<span class="required-asterisk">*</span></label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter Password" required>
+                </div>
+                <button type="submit" disabled>Sign Up</button>
+            </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/signup_temp.js') }}" defer></script>
+</body>
+</html>

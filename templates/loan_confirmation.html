@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block title %}Loan Confirmation{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loan_confirmation.css') }}">
+{% endblock %}
+{% block content %}
+    <span class="message"> Hurray! Your Loan is successfully processed!</span>
+        <hr class="separator">
+        <div>
+            <span class="receipt"><strong>Loan Receipt</strong></span>
+        </div>
+        <hr class="separator">
+        <p>Customer name: <strong>{{ borrowing_details.customer_name }}</strong></p>
+        <p>Loan ID: <strong>{{ borrowing_details._id }}</strong></p>
+        <p>Borrowing Date: <strong>{{ borrowing_details.borrowing_date.strftime('%d %b, %Y') }}</strong></p>
+        <p>Loan Principal: <strong>₹{{ borrowing_details.borrowing_amount }}</strong></p>
+        <p>Monthly Interest: <strong>{{ borrowing_details.interest_percentage }} %</strong></p>
+        <p>Minimum Amount Due: <strong>₹{{ borrowing_details.minimum_payment_due }}</strong></p>
+        <p>Full amount to Pay: <strong>₹{{ borrowing_details.total_amount_to_pay }}</strong></p>
+        <p>Next Payment Due Date: <strong>{{ borrowing_details.payment_due_date.strftime('%d %b, %Y') }}</strong></p>
+        <hr class="separator">
+        <span class="thanks-note">Dear {{borrowing_details.customer_name}}, Thanks for your intelligent borrowing.</span>
+        <hr class="separator">
+        <div class="buttons">
+            <a href="{{ url_for('customer_borrowing_details', customer_id=borrowing_details.customer_id) }}" class="btn left-btn">Customer information page</a>
+            <a href="{{ url_for('list_borrowings') }}" class="btn right-btn">Go to All Registered Customers</a>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

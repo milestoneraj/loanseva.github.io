@@ -1,0 +1,28 @@
+
+th {
+    cursor: pointer;
+    position: relative;
+}
+
+th::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent transparent #a3d8c9f3;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+th.asc::after {
+    border-color: #a3d8c9f3 transparent transparent transparent;
+    opacity: 1;
+}
+
+th.desc::after {
+    border-color: transparent transparent #a3d8c9f3 transparent;
+    opacity: 1;
+}

@@ -1,0 +1,214 @@
+/* General Reset */
+body, h1, h2, p, form, input, button {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Basic Styling */
+body {
+    background: radial-gradient(circle, #45578a, #10052c);
+    color: #84cfe2;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column; /* Stack logo and container vertically */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.logo-container {
+    margin-bottom: 20px; /* Space between logo and login box */
+    text-align: center;
+    width: 100%; /* Ensure container takes full width */
+}
+
+.logo {
+    height: auto;
+    width: 50%; /* Default width for small screens */
+    max-width: 150px; /* Maximum width for small screens */
+}
+
+
+
+.login-box:hover {
+    box-shadow: 0 4px 20px rgba(157, 64, 233, 0.933);
+}
+
+.login-box {
+    background: linear-gradient(135deg, #002f67, #0d1f40, #002f67);
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    padding-top:  px;
+    padding-bottom:  20px;
+    padding-left: 60px;
+    padding-right: 60px;
+    max-width: 90%;
+    width: 400px; /* Default width for medium screens */
+    text-align: left;
+}
+
+h2 {
+    color: #4aa4ce;
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 24px; /* Slightly smaller font size */
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 16px;
+    color: #a2c9d9;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #000939;
+    background-color: rgba(228, 254, 254, 0.758);
+    border-radius: 20px;
+    color: #2c3e50;
+}
+
+.form-group-checkbox {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.form-group-checkbox input {
+    margin-right: 8px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00cace;
+    outline: none;
+}
+
+button {
+    background-color: #6827ffe6;
+    color: #ffffffe6;
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background-color: #5f1ed7;
+    color: #fbce29;
+}
+
+.form-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.link-button {
+    background: #28a745;
+    color: #c5ebd0;
+    padding: 7px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 10px;
+}
+
+.link-button:hover {
+    background: rgba(34, 129, 91, 0.947);
+}
+
+.link {
+    color: #edb6b6;
+    text-decoration: none;
+    font-size: 0.75rem;
+}
+
+.form-group-checkbox{
+    font-size: 0.8rem;
+}
+
+.link:hover {
+    color: #8a2755;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #7a7979;
+    font-size: 90%;
+}
+
+#errorMessages {
+    color: #ce0037;
+    font-size: 0.8rem;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 10px;
+}
+.success {
+    color: green;
+    font-size: 0.9em;
+    margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 540px) {
+    .login-box {
+        width: 400px; /* Width for larger screens */
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+    .logo {
+        width: 25%; /* Increased width for medium screens */
+        max-width: 180px; /* Maximum width for medium screens */
+        margin-top: -100px;
+    }
+
+    p, input, button, label {
+        font-size: calc(0.7rem + 0.5vw);
+    }
+
+    .form-group label{
+        font-size: calc(0.7rem + 0.5vw);
+    }
+    .link, .link-button{
+        font-size: calc(0.7rem + 0.5vw);
+    }
+    h2{
+        font-size: calc(1.2rem + 0.5vw);
+    }
+
+}
+
+@media (min-width: 500px) {
+    .login-box {
+        width: 500px; /* Width for even larger screens */
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    .logo {
+        width: 25%; /* Larger width for larger screens */
+        max-width: 180px; /* Maximum width for larger screens */
+    }
+}
+

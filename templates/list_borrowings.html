@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+{% block title %}Customer Loan Details{% endblock %}
+{% block head %}
+{{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/list_borrowings.css') }}">
+{% endblock %}
+{% block content %}
+    <h2>Customer Loan Details</h2>
+    {% for customer_id, customer_data in customers.items() %}
+      {% set status_class = 'delinquent' if customer_data.loans[0].loan_status == 'Active-Delinquent' else
+                        'overdue' if customer_data.loans[0].loan_status == 'Active-Overdue' else
+                        'active' if customer_data.loans[0].loan_status == 'Active' else
+                        'fullyPaid' if customer_data.loans[0].loan_status.startswith('Fully Paid') else '' %}
+      <div class="customer-list">
+        <!-- Customer Card -->
+        <div class="customer-card {{ status_class }}">
+          <div class="customer-header" onclick="toggleLoans('{{ customer_id }}')">
+              <div class="customer-info">
+                  <div class="left-column">
+                      <h3>
+                          <a href="{{ url_for('customer_borrowing_details', customer_id=customer_data.customer_id) }}">
+                              {{ customer_data.name }}
+                          </a>
+                      </h3>
+                      <p>ID: {{ customer_data.customer_id }}</p>
+                  </div>
+                  <div class="right-column">
+                      <p class="guardian_name">Guardian Name: {{ customer_data.guardian_name }}</p>
+                      <p class="phone">Phone: {{ customer_data.phone }}</p>
+                  </div>
+              <span class="arrow">&#9656;</span>
+              </div>
+          </div>
+          <div id="{{ customer_id }}" class="loan-numbers hidden">
+          {% for loan in customer_data.loans %}
+          <div class="loan-card">
+            <p class="loan_status" onclick="toggleLoanDetails('{{ loan._id }}')"><strong>{{ loan._id }} - {{ loan.loan_status }}</strong></p>
+            <p onclick="toggleLoanDetails('{{ loan._id }}')">Borrowing Amount: <span>₹{{ loan.borrowing_amount }} on {{ loan.interest_percentage }}% p.m.</span></p>
+            <div id="{{ loan._id }}" class="loan-details hidden">
+              <div class="details-grid">
+                <p><strong>Revised Borrowing:</strong> <span>₹{{ loan.revised_borrowing }}</span></p>
+                <p><strong>Borrowing Date:</strong>
+                  <span>
+                    {% if loan.borrowing_date %}
+                      {{ loan.borrowing_date.strftime('%Y-%m-%d') }}
+                    {% else %}
+                      N/A
+                    {% endif %}
+                  </span>
+                </p>
+                <p><strong>Current Interest Amount:</strong> <span>₹{{ loan.current_interest_amount }}</span></p>
+                <p><strong>Minimum Payment Due:</strong> <span>₹{{ loan.minimum_payment_due }}</span></p>
+                <p><strong>Past Interest Due:</strong> <span>₹{{ loan.past_interest_due }}</span></p>
+                <p><strong>Delinquent Amount:</strong> <span>₹{{ loan.delinquent_amount }}</span></p>
+                <p><strong>Overdue Amount:</strong> <span>₹{{ loan.overdue_amount }}</span></p>
+                <p><strong>Overdue Interest:</strong> <span>₹{{ loan.overdue_interest }}</span></p>
+                <p><strong>Total Amount to Pay:</strong> <span>₹{{ loan.total_amount_to_pay }}</span></p>
+                <p><strong>Delinquent Interest:</strong> <span>₹{{ loan.delinquent_interest }}</span></p>
+                <p><strong>Payment Due Date:</strong>
+                  <span>
+                    {% if loan.payment_due_date %}
+                      {{ loan.payment_due_date.strftime('%Y-%m-%d') }}
+                    {% else %}
+                      N/A
+                    {% endif %}
+                  </span>
+                </p>
+                <p><strong>Last Discount Given:</strong> <span>₹{{ loan.last_discount }}</span></p>
+                <p><strong>Last Amount Paid:</strong> <span>₹{{ loan.last_amount_paid }}</span></p>
+                <p><strong>Last Payment Date:</strong>
+                  <span>
+                    {% if loan.last_payment_date %}
+                      {{ loan.last_payment_date.strftime('%Y-%m-%d') }}
+                    {% else %}
+                      N/A
+                    {% endif %}
+                  </span>
+                </p>
+                <p><strong>Total Amount Paid:</strong> <span>₹{{ loan.total_amount_paid }}</span></p>
+                <p><strong>Total Discount:</strong> <span>₹{{ loan.total_discount }}</span></p>
+                <p><strong>Late Payment Count:</strong> <span>{{ loan.late_payment_count }}</span></p>
+                <p><strong>Miss Payment Count:</strong> <span>{{ loan.miss_payment_count }}</span></p>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <script src="{{ url_for('static', filename='js/list_borrowings.js') }}" defer></script>
+</body>
+</html>
+{% endblock %}

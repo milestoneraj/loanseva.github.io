@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% block head %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ribbon.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base_style.css') }}">
+    {% endblock %}
+</head>
+<body>
+    <div class="ribbon">
+        <div class="left-side">
+            <div class="menu-button" onclick="toggleMenu()">&#9776;</div>
+            <a href="{{ url_for('dashboard') }}" class="logo"><img src="{{ url_for('static', filename='media/logo.png') }}" alt="Loan Seva Logo"></a>
+        </div>
+        <div class="dropdown-admin">
+            <img src="{{ url_for('static', filename='media/profile.png') }}" alt="Avatar" class="avatar">
+            <span class="admin-name">{{ admin_name.title() }}</span>
+            <div class="dropdown-admin-content">
+                <a href="{{ url_for('admin_profile') }}">Profile information</a>
+                <a href="{{ url_for('logout') }}">Log out</a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+{% block content %} {% endblock %}

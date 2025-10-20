@@ -1,0 +1,105 @@
+.container {
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    margin-top: 80px; /* Adjust for fixed ribbon */
+}
+
+.container p {
+    color: #78655d;
+    font-size: 16px;
+    text-align:left;
+}
+.container span.message {
+    color: #03833c;
+    margin-bottom: 20px;
+    font-size: 1.9em;
+    padding-bottom: 20px;
+}
+
+.container span {
+    color: #358f8eb7;
+    font-size: 18px;
+    text-align:left;
+}
+
+.container span.receipt {
+    color: #358f8eb7;
+    font-size: 22px;
+    text-align:center;
+}
+
+.container p {
+    margin: 10px 0px;
+    margin-left: 30px;
+    font-size: 15px;
+    text-align:left;
+}
+
+
+.buttons .btn {
+    display: inline-block;
+    justify-content: space-between;
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #6827ffe6;
+    color: #ffffffe6;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background 0.3s ease;
+    font-weight: 500;
+    align-items: center;
+}
+
+.left-btn {
+    align-self: flex-start !important;
+}
+
+.right-btn {
+    align-self: flex-end !important;
+}
+
+.buttons .btn:hover {
+    background-color: #5f1ed7;
+    color: #fbce29;
+}
+
+.separator {
+    border: 0; /* Remove default border */
+    border-top: 1px solid rgb(0, 88, 50); /* Black line with 2px thickness */
+    margin: 10px 0; /* Space above and below the line */
+}
+
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        max-width: 80%;
+        margin: auto;
+        align-items: center;
+        margin-top: 100px; /* Further adjusted margin for very small screens */
+    }
+
+    .container span.message {
+        font-size: calc(1rem + 0.5vw);
+    }
+
+    .container span {
+        font-size: calc(0.6rem + 0.5vw);
+    }
+
+    .container span.receipt {
+        font-size: calc(0.7rem + 0.5vw);
+    }
+
+    .container p {
+        font-size: calc(0.7rem + 0.5vw);
+    }
+    .buttons .btn {
+        padding: 7px 14px;
+        border-radius: 50px;
+        font-size: calc(0.7rem + 0.5vw);
+        font-weight: 300;
+    }
+}

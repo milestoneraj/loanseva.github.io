@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+{% block title %}Registered Customers List{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list_customer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/table_sort.css') }}">
+{% endblock %}
+{% block content %}
+        <h2>Registered Customers</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Guardian Name</th>
+                        <th>Relationship</th>
+                        <th>Address</th>
+                        <th>PIN</th>
+                        <th>City</th>
+                        <th>State</th>
+                        <th>Country</th>
+                        <th>Referrer Name</th>
+                        <th>Referrer ID</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Document</th>
+                        <th>Attachment</th>
+                        <th>Status</th>
+                        <th>Registration Date</th>
+                        <th>No. of Loans</th>
+                        <th>Active Loans</th>
+                        <th>Amount borrowed</th>
+                        <th>Amount collected</th>
+                        <th>Concession</th>
+                        <th>Unsettled Borrowing</th>
+                        <th>Last Amount Paid</th>
+                        <th>Last Borrowing Date</th>
+                        <th>Last Payment Date</th>
+                        <th>Late Payment Count</th>
+                        <th>Miss Payment Count</th>
+                   </tr>
+                </thead>
+                <tbody>
+                    {% for customer in customers %}
+                    <tr class="customer-row" data-url="{{ url_for('customer_borrowing_details', customer_id=customer._id) }}">
+                        <td>{{ customer._id }}</td>
+                        <td>{{ customer.name }}</td>
+                        <td>{{ customer.dob.strftime('%d %b %Y') }}</td>
+                        <td>{{ customer.gender }}</td>
+                        <td>{{ customer.guardian_name }}</td>
+                        <td>{{ customer.relationship }}</td>
+                        <td>{{ customer.address }}</td>
+                        <td>{{ customer.pin }}</td>
+                        <td>{{ customer.city }}</td>
+                        <td>{{ customer.state }}</td>
+                        <td>{{ customer.country }}</td>
+                        <td>{{ customer.referrer_name }}</td>
+                        <td>{{ customer.referrer_id }}</td>
+                        <td>{{ customer.phone }}</td>
+                        <td>{{ customer.email }}</td>
+                        <td>{{ customer.document }}</td>
+                        <td>{{ customer.attachment }}</td>
+                        <td>{{ customer.status }}</td>
+                        <td>{{ customer.registration_date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>{{ customer.number_of_loan_taken }}</td>
+                        <td>{{ customer.number_of_active_loans }}</td>
+                        <td>{{ customer.amount_borrowed }}</td>
+                        <td>{{ customer.amount_collected }}</td>
+                        <td>{{ customer.discount_amount }}</td>
+                        <td>{{ customer.total_unsettled_borrowing }}</td>
+                        <td>{{ customer.last_amount_paid }}</td>
+                        <td>
+                            {% if customer.last_borrowing_date %}
+                                {{ customer.last_borrowing_date.strftime('%Y-%m-%d %H:%M:%S') }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if customer.last_payment_date %}
+                                {{ customer.last_payment_date.strftime('%Y-%m-%d %H:%M:%S') }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ customer.late_payment_count_hist }}</td>
+                        <td>{{ customer.miss_payment_count_hist }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('.customer-row');
+            rows.forEach(row => {
+                row.addEventListener('click', function() {
+                    window.location.href = this.dataset.url;
+                });
+            });
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/table_sort.js') }}" defer></script>
+</body>
+</html>
+{% endblock %}

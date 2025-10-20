@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reg_confirmation.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='media/logo.png') }}" alt="Loan Seva Logo" class="logo1">
+    </div>
+<div class="conf-container">
+    <h1>Registration Successful!</h1>
+    <p>Your registration has been completed successfully. Thank you for choosing us.</p>
+    <div class="conf-form-link">
+        <a href="{{ url_for('login') }}" class="conf-form-links">Log in here</a>
+    </div>
+</div>
+</body>
+</html>

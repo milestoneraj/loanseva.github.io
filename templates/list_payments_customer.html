@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+{% block title %}Customer Payment List{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list_payment.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/table_sort.css') }}">
+{% endblock %}
+{% block content %}
+    <h2>Customer Payment List</h2>
+        <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Phone No.</th>
+                    <th>Loan ID</th>
+                    <th>Payment Date</th>
+                    <th>Payment Amount</th>
+                    <th>Concession</th>
+                    <th>Principal Amount</th>
+                    <th>Monthly Interest</th>
+                    <th>Borrowing Date</th>
+                    <th>Revised Principal</th>
+                    <th>Interest amount</th>
+                    <th>Past Interest Due</th>
+                    <th>Minimum Amount Due</th>
+                    <th>Total Amount Due</th>
+                    <th>Payment Due Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payment_details %}
+                <tr>
+                    <td>{{ payment._id }}</td>
+                    <td>{{ payment.customer_id }}</td>
+                    <td>{{ payment.customer_name }}</td>
+                    <td>{{ payment.phone }}</td>
+                    <td>{{ payment.loan_id }}</td>
+                    <td>{{ payment.payment_date }}</td>
+                    <td>{{ payment.amount_paid }}</td>
+                    <td>{{ payment.discount }}</td>
+                    <td>{{ payment.borrowing_amount }}</td>
+                    <td>{{ payment.interest_percentage }}</td>
+                    <td>{{ payment.borrowing_date }}</td>
+                    <td>{{ payment.revised_borrowing }}</td>
+                    <td>{{ payment.current_interest_amount }}</td>
+                    <td>{{ payment.past_interest_due }}</td>
+                    <td>{{ payment.minimum_payment_due }}</td>
+                    <td>{{ payment.total_amount_to_pay }}</td>
+                    <td>{{ payment.payment_due_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <div class="buttons">
+            <a href="{{ url_for('customer_borrowing_details', customer_id=customer_id) }}" class="btn left-btn">Customer information page</a>
+            <a href="{{ url_for('list_borrowings') }}" class="btn right-btn">View Registered Customers</a>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/table_sort.js') }}" defer></script>
+</body>
+</html>
+{% endblock %}

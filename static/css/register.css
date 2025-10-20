@@ -1,0 +1,302 @@
+.container {
+    padding: 50px;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 50px; /* Adjust for fixed ribbon */
+}
+
+h2 {
+    text-align: center;
+    color: #5edbfe;
+    margin-bottom: 50px;
+    margin-top: -10px;
+    font-size: 1.7em;
+
+}
+
+.form-group {
+    margin-bottom: 10px;
+    font-weight: 350;
+
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #a2c9d9f4;
+}
+
+.middleName{
+    margin-top: 3px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #000939;
+    background-color: rgba(228, 254, 254, 0.758);
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: border 0.3s ease;
+    font-family: 'Open Sans', sans-serif;;
+}
+
+input[type="date"] {
+    font-family: 'Open Sans', sans-serif;;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00cace;
+    outline: none;
+}
+.initial{
+    width: 100px;
+    height: auto;
+}
+
+input[type="file"] {
+    padding: 6px;
+}
+
+.form-group-inline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px; /* Adjust the gap between elements */
+}
+
+#uploadBtn{
+    background-color: #00906ae1;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+    padding: 10px;
+}
+
+#uploadMessage {
+    align-items: flex-end;
+    font-size: 0.8rem;
+    margin-top: -15px;
+    margin-bottom: 10px;
+    margin-left: 68%;
+}
+
+
+.form-group-inline .form-group {
+    flex: 1;
+}
+
+.form-group-inline .form-group.small {
+    flex: none;
+    width: 20%;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    font-weight: 350;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    transition: border-color 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+.radio-group input[type="radio"]:checked + label::before {
+    border-color: #8dcbd4;
+    background-color: #188292;
+}
+
+.radio-group input[type="radio"]:checked + label::after {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    border: 1px solid #ddd;
+    color: #2c3e50;
+
+}
+
+.form-group-checkbox {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.form-group-checkbox input {
+    display: flex;
+    align-items: center;     /* Vertical alignment */
+    width: 5%;
+    margin-right: -5px;
+}
+
+button {
+    background-color: #6827ffe6;
+    color: #ffffffe6;
+    width: 100%; /* Full width of the login box */
+    padding: 8px; /* Increased padding for better spacing */
+    font-size: 16px; /* Larger font size for readability */
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+
+button:hover {
+    background-color: #5f1ed7;
+    color: #fbce29;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.upload-status{
+    margin-top: -5px;
+    margin-left: 50%;
+    padding-bottom: 5px;
+    text-align: right;
+    font-size: 0.7rem;
+    font-style: italic;
+}
+
+/* Media Queries for Responsiveness */
+
+input::placeholder {
+    color: #7a79799d; /* Change this to your desired color */
+    font-size: 90%;
+}
+
+textarea::placeholder {
+    color: #7a79799d; /* Change this to your desired color */
+    font-size: 90%;
+}
+
+.required-asterisk {
+    color: rgb(155, 16, 0);
+    margin-left: 5px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+@media (max-width: 992px) {
+    body {
+        padding: 5px 0; /* Further reduced padding for very small screens */
+    }
+
+    .container {
+        width: 80%;
+        padding: 15px; /* Adjusted padding for very small screens */
+    }
+
+    h2 {
+        font-size: 1.4em; /* Smaller font size for very small screens */
+        margin-bottom: 15px; /* Adjusted margin for very small screens */
+    }
+
+    button {
+        font-size: 13px; /* Even smaller font size for very small screens */
+        padding: 10px; /* Adjusted padding for very small screens */
+    }
+
+    input, select, textarea, label {
+        padding: 8px;
+        font-size: calc(0.7rem + 0.5vw);
+        font-weight: 300;
+    }
+    label {
+        margin-bottom: 0px;
+    }
+    .form-group-inline {
+        gap: 5px;
+    }
+    #uploadBtn{
+        font-size: calc(0.7rem + 0.5vw);
+        margin-top: 32px;
+        padding: 9px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 5px 0; /* Further reduced padding for very small screens */
+    }
+
+    .container {
+        width: 80%;
+        padding: 15px; /* Adjusted padding for very small screens */
+    }
+
+    h2 {
+        font-size: 1.3em; /* Smaller font size for very small screens */
+        margin-bottom: 15px; /* Adjusted margin for very small screens */
+    }
+
+    button {
+        font-size: 12px; /* Even smaller font size for very small screens */
+        padding: 10px; /* Adjusted padding for very small screens */
+    }
+
+    input, select, textarea, label {
+        padding: 5px;
+        font-size: calc(0.7rem + 0.25vw);
+        font-weight: 300;
+    }
+    label {
+        margin-bottom: 0px;
+    }
+
+    .middleName{
+        margin-bottom: 0px;
+    }
+
+    .form-group-inline {
+        display: inline;
+        justify-content: space-between;
+        gap: 10px; /* Adjust the gap between elements */
+    }
+
+    #uploadBtn{
+        font-size: calc(0.7rem + 0.5vw);
+        margin-top: 0px;
+        padding: 7px;
+    }
+
+    #uploadMessage {
+        font-size: 0.8rem;
+        margin-left: 1%;
+    }
+
+
+    .form-group-inline .form-group {
+        flex: 1;
+    }
+}

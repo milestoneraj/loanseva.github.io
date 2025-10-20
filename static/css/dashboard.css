@@ -1,0 +1,354 @@
+.container {
+    padding: 50px;
+    max-width: 100%; /*Ensure it doesn’t exceed viewport width */
+    width: 100%;
+    text-align: center;
+    margin-top: 200px; /* Adjust for fixed ribbon */
+    box-sizing: border-box; /* Include padding in width calculations */
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 0px;
+    color: #4aa4ce;
+}
+
+.content p {
+    color: #fff1d2f2;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+p {
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.menu-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+    justify-content: space-between;
+}
+
+.menu-btn {
+    background-color: #6827ffe6;
+    color: #ffffffe6;
+    padding: 16px 20px;
+    border: none;
+    cursor: pointer;
+    width: 250px;
+    text-align: center;
+    font-size: 0.9rem;
+    margin: 10px;
+}
+
+.menu-btn:hover {
+    background-color: #5f1ed7;
+    color: #fbce29
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    background-color: #804eff;
+    min-width: 250px;
+    margin: -10px 10px;
+    box-shadow: 0px 8px 16px 0px rgba(153, 122, 202, 0.317);
+    z-index: 1;
+    text-align: left;
+}
+
+.dropdown a {
+    color: #dfd4fc;
+    padding: 12px 13px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    display: block;
+}
+
+.dropdown a:hover {
+    background-color: #b8b8ff;
+    color: #1e2d39;
+}
+
+.menu-container:hover .dropdown {
+    display: block;
+}
+
+.menu-container.active .dropdown {
+    display: block;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 5%;
+    right: 0;
+    width:80%;
+    align-items: center;
+    background-color: rgba(174, 243, 255, 0.845);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 10px;
+
+}
+
+.search-results a {
+    display: block;
+    padding: 8px;
+    text-decoration: none;
+    color: #002839f5;
+    border-bottom: 1px solid #8887;
+    transition: background 0.2s ease;
+    background-color: rgba(88, 159, 172, 0.826);
+}
+
+.search-results a:hover {
+    background-color: #68caffce;
+}
+
+.no-results {
+    padding: 8px;
+    color: #b40d0d;
+    text-align: center;
+}
+
+/* Popup Styling */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    background: white;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    display: none;
+    border-radius: 10px;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+}
+
+.popup-content {
+    padding: 20px;
+}
+
+.popup-content h3 {
+    margin-top: 0;
+    font-size: 1.5em;
+    color: #333;
+}
+
+.popup-content p {
+    margin: 20px 0;
+    font-size: 0.9em;
+    white-space: pre-wrap; /* Preserve line breaks */
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-between: 5%;
+    margin-left: 15%;
+    margin-right: 15%;
+}
+
+.btn-primary, .btn-secondary, .btn-tertiary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.btn-primary {
+    background-color: #00934eea;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-tertiary {
+    background-color: #006ee3;
+    color: white;
+}
+
+.copy-status {
+    margin-left: 10px;
+    color: green;
+    display: none;
+}
+
+
+.disable-page::before {
+    content: '';
+    position: fixed; /* Make it cover the entire viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(19, 19, 19, 0.829); /* Dark overlay */
+    z-index: 999; /* Ensure it's below the popup and buttons */
+    pointer-events: auto; /* Allow clicks to go through the overlay */
+}
+
+#details-popup {
+    position: fixed; /* Position it fixed */
+    top: 50%;
+    left: 50%;
+    width: 70%
+    transform: translate(-50%, -50%);
+    background: rgb(32, 32, 32);
+    color: #d2d2d2;
+    padding: 10px;
+    border: 1px solid #004112eb;
+    z-index: 1000; /* Ensure it's above the overlay */
+    box-shadow: 0 0 10px rgba(30, 15, 57, 0.74);
+    pointer-events: auto; /* Allow clicks on the popup */
+}
+
+.disable-page {
+    position: relative;
+}
+
+#details-popup button {
+    z-index: 1001; /* Ensure buttons are clickable */
+}
+
+.dropdown {
+    display: none;
+}
+
+.dropdown.show {
+    display: block;
+}
+
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px;
+        max-width: 100%;
+        margin: auto;
+        align-items: center;
+        margin-top: 200px; /* Further adjusted margin for very small screens */
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    p {
+        margin-bottom: 15px;
+    }
+
+    .menu-btn {
+       font-size: calc(0.8rem + 0.25vw);
+       width: 190px;
+       padding: 15px 3px;
+    }
+
+    .dropdown {
+        min-width: 190px;
+        margin: -10px 10px;
+        padding: 0px;
+    }
+    .dropdown a {
+        font-size: calc(0.7rem + 0.25vw);
+        margin: 0px;
+    }
+
+    .popup {
+        width: 330px;
+    }
+    .popup-content {
+        padding: 10px;
+    }
+
+    .popup-content p {
+        margin: 10px 0;
+        font-size: 0.8rem;
+    }
+
+    .popup-buttons {
+        margin-left: 40px;
+        margin-right: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 5px;
+        align-items: center;
+        margin-top: 200px; /* Further adjusted margin for very small screens */
+    }
+
+    .search-results a {
+        font-size: calc(0.7rem + 0.25vw);
+    }
+
+    h1 {
+        font-size: calc(1rem + 0.25vw);
+    }
+
+    p {
+       font-size: calc(0.8rem + 0.25vw);
+        margin-bottom: 10px;
+    }
+
+    .menu-btn {
+       font-size: calc(0.7rem + 0.25vw);
+       width: 160px;
+       padding: 15px 3px;
+    }
+
+    .dropdown {
+        min-width: 160px;
+        margin: -10px 10px;
+        padding: 0px;
+    }
+    .dropdown a {
+        font-size: calc(0.65rem + 0.25vw);
+        margin: 0px;
+    }
+    
+    .popup {
+        width: 250px;
+    }
+
+    .popup-content {
+        padding: 5px;
+    }
+
+    .popup-content p {
+        margin: 10px 0;
+        font-size: 0.7rem;
+    }
+
+    .popup-buttons {
+        margin-between: 5%;
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    .btn-primary, .btn-secondary, .btn-tertiary {
+        padding: 5px 14px;
+}
+
+}

@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}{{ admin_name.title() }}'s Profile{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_profile.css') }}">
+{% endblock %}
+{% block content %}    <h2>{{ admin.first_name }} {{ admin.middle_name }} {{ admin.last_name }}</h2>
+    <p><strong>Gender:</strong> {{ admin.gender }}</p>
+    <p><strong>Phone:</strong> {{ admin.phone }}</p>
+    <p><strong>Email:</strong> {{ admin.email }}</p>
+</div>
+</body>
+</html>
+{% endblock %}

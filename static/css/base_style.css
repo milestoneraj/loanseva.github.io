@@ -1,0 +1,23 @@
+body {
+    background: radial-gradient(circle, #45578a, #10052c);
+    color: #8957df;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 0;
+    box-sizing: border-box; /* Ensure padding is included in width/height calculations */
+}
+
+.container {
+    background: linear-gradient(135deg, #002f67, #0d1f40, #002f67);
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.container:hover {
+    box-shadow: 0 4px 20px rgba(157, 64, 233, 0.933);
+}

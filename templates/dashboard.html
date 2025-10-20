@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Loan Seva</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ribbon.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base_style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="ribbon">
+        <div class="left-side">
+            <div class="menu-button" onclick="toggleMenu()">&#9776;</div>
+            <a href="{{ url_for('dashboard') }}" class="logo"><img src="{{ url_for('static', filename='media/logo.png') }}" alt="Loan Seva Logo"></a>
+        </div>
+        <div class="search-container">
+            <input type="text" class="search-box" id="searchInput" placeholder="Search items/queries...">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+        <div class="wallet">
+            <img src="{{ url_for('static', filename='media/wallet.png') }}" alt="wallet" class="wallet-icon">
+        </div>
+
+        <div id="wallet-layer" class="wallet-layer hidden">
+            <p><strong>Wallet Balance:</strong> ₹<span id="wallet-balance">{{ ledger.net_bal }}</span></p>
+            <table class="walletTbl">
+                <tr>
+                    <td class="field">Money added to Wallet</td>
+                    <td class="colon">:</td>
+                    <td id="added_money"><STRONG>₹{{ ledger.added_to_wallet_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Payment from Customer</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ ledger.payment_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Borrowed by Customer</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ ledger.debit_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Interest Earned</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ interest_earned }}</STRONG></td>
+                </tr>
+            </table>
+            <!-- Add Money button -->
+            <button class="addMoneyBtn" id="addMoneyBtn">Add Money to Wallet</button>
+
+            <!-- Hidden input field and Add button -->
+            <div id="addMoneyContainer" class="hidden">
+                <input type="number" id="moneyAmount" placeholder="Enter amount" class="add-money-input" value="0">
+                <button class="addBtn" id="submitMoneyBtn">Add</button>
+            </div>
+        </div>
+
+        <div class="notifications">
+            <a href="#" class="notification" id="inbox">
+                <img src="{{ url_for('static', filename='media/notification.png') }}" alt="Notifications" class="notification-img">
+                {% if notify_count > 0 %}
+                <span class="badge">{{ notify_count }}</span>
+                {% endif %}
+            </a>
+        </div>
+        <div id="notification-layer" class="notification-layer">
+            <div class="notification-content">
+                <ul id="notification-list">
+                    <!-- Dynamic content will be inserted here -->
+                </ul>
+            </div>
+        </div>
+        <div class="dropdown-admin">
+            <img src="{{ url_for('static', filename='media/profile.png') }}" alt="Avatar" class="avatar">
+            <span class="admin-name">{{ admin_name.title() }}</span>
+            <div class="dropdown-admin-content">
+                <a href="{{ url_for('admin_profile') }}">Profile information</a>
+                <a href="{{ url_for('logout') }}">Log out</a>
+            </div>
+        </div>
+    </div>
+    <form method="POST" id="dashboard" action="{{ url_for('dashboard') }}">
+        <div class="container">
+            <div class="content">
+                <h1>Welcome to Loan Seva</h1>
+                <p>Your trusted partner in financial services</p>
+            <div class="menu-container">
+                <button class="menu-btn" id="customerMenuBtn">Customer Interaction</button>
+                <div class="dropdown" id="customerDropdown">
+                    <a href="{{ url_for('register') }}" class="btn">Register a New Customer</a>
+                    <a href="{{ url_for('list_customers') }}" class="btn">View Registered Customers</a>
+                </div>
+            </div>
+
+            <div class="menu-container">
+                <button class="menu-btn" id="adminMenuBtn">Admin Workplace</button>
+                <div class="dropdown" id="adminDropdown">
+                    <a href="{{ url_for('list_admins') }}" class="btn">View Admin Details</a>
+                    <a href="{{ url_for('list_payments_table') }}" class="btn">Payment Details</a>
+                    <a href="{{ url_for('list_borrowings') }}" class="btn">Borrowing Details</a>
+                    <a href="{{ url_for('ledger_entries') }}" class="btn">Ledger Entries</a>
+                </div>
+            </div>
+            </div>
+        </div>
+    </form>
+    <div id="details-popup" class="popup">
+        <div class="popup-overlay"></div>
+        <div class="popup-content">
+            <h3 id="loan-id"></h3>
+            <p id="popup-message"></p>
+            <div class="popup-buttons">
+                <button id="copy-btn" class="btn-primary">Copy</button>
+                <button id="copy-send-btn" class="btn-tertiary">Send</button>
+                <span id="copy-status" class="copy-status"></span>
+                <button id="close-popup" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/ribbon.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</body>
+</html>

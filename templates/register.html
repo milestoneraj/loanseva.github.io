@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+{% block title %}Customer Registration{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+{% endblock %}
+{% block content %}
+    <h2>Customer Registration</h2>
+    <form id="registrationForm" method="POST" onsubmit="return validateForm()" enctype="multipart/form-data">
+        <input type="hidden" id="customer_id" value="{{ customer_id }}">
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="initial">Initial<span class="required-asterisk">*</span></label>
+                <select id="initial" name="initial" value="{{ customer.initial if customer else '' }}" required onchange="updateGender()">
+                    <option value="">Select</option>
+                    <option value="Mr.">Mr.</option>
+                    <option value="Mrs.">Mrs.</option>
+                    <option value="Ms.">Ms.</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="firstName">First Name<span class="required-asterisk">*</span></label>
+                <input type="text" id="firstName" name="firstName" maxlength="15" value="{{ customer.firstname if customer else '' }}" oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase())" placeholder="First Name" required>
+            </div>
+            <div class="form-group">
+                <label for="middleName" class="middleName">Middle Name</label>
+                <input type="text" id="middleName" name="middleName" maxlength="15" value="{{ customer.middleName if customer else '' }}" oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase())" placeholder="Middle Name">
+            </div>
+            <div class="form-group">
+                <label for="lastName">Last Name<span class="required-asterisk">*</span></label>
+                <input type="text" id="lastName" name="lastName" maxlength="15" value="{{ customer.lastname if customer else '' }}" oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase())" placeholder="Surname" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="dob">Date of Birth<span class="required-asterisk">*</span></label>
+            <input type="date" id="dob" name="dob" min="1960-01-01" max="2020-12-31" value="{{ customer.dob if customer else '2000-01-01' }}" required>
+            <div class="error" id="dobError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Gender<span class="required-asterisk">*</span></label>
+            <div class="radio-group">
+                <input type="radio" name="gender" id="male" value="Male">
+                <label for="male">Male</label>
+                <input type="radio" name="gender" id="female" value="Female">
+                <label for="female">Female</label>
+                <input type="radio" name="gender" id="other" value="Other">
+                <label for="other">Other</label>
+            </div>
+        </div>
+
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="guardianName">Guardian Name</label>
+                <input type="text" id="guardianName" name="guardianName" maxlength="30" value="{{ customer.guardianName if customer else '' }}" oninput="this.value = this.value.replace(/[^a-zA-Z .]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase());" placeholder="Guardian/Dependence name">
+            </div>
+            <div class="form-group">
+                <label for="relationship">Relationship with Guardian</label>
+                <select id="relationship" name="relationship" value="{{ customer.relationship if customer else '' }}">
+                    <option value="">Select</option>
+                    <option value="Father">Father</option>
+                    <option value="Mother">Mother</option>
+                    <option value="Husband">Husband</option>
+                    <option value="Brother">Brother</option>
+                    <option value="Sister">Sister</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="referrerID">Referrer's ID</label>
+                <input type="text" id="referrerID" name="referrerID" maxlength="8" value="{{ customer.referrerID if customer else '' }}" oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()" placeholder="Customer ID of Referrer">
+            </div>
+            <div class="form-group">
+                <label for="referrerName">Referred By</label>
+                <input type="text" id="referrerName" name="referrerName" placeholder="Name of Referrer" readonly>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="address">Address<span class="required-asterisk">*</span></label>
+            <textarea id="address" name="address" maxlength="100" rows="2" placeholder="House/Road Number, Village/Town, P.O., District, P.S. etc." oninput="this.value = this.value.replace(/[^a-zA-Z0-9.,\-\/;:_&+\s]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase());" required>{{ customer.address if customer else 'Leluakola, Samraipur, Paschim Medinipur' }}</textarea>
+        </div>
+
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="pin">PIN<span class="required-asterisk">*</span></label>
+                <input type="text" id="pin" name="pin" maxlength="6" value="{{ customer.pin if customer else '721301' }}"  oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()" placeholder="Postal Code" required>
+                <div class="error" id="pinError"></div>
+            </div>
+            <div class="form-group">
+                <label for="city">City<span class="required-asterisk">*</span></label>
+                <input type="text" id="city" name="city" maxlength="25" value="{{ customer.city if customer else 'Kharagpur' }}" oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase())" placeholder="Nearest City" required>
+            </div>
+            <div class="form-group">
+                <label for="state">State<span class="required-asterisk">*</span></label>
+                <input type="text" id="state" name="state" maxlength="25" value="{{ customer.state if customer else 'West Bengal' }}" oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase())" placeholder="State name" required>
+            </div>
+            <div class="form-group">
+                <label for="country">Country<span class="required-asterisk">*</span></label>
+                <input type="text" id="country" name="country" maxlength="25" value="{{ customer.country if customer else 'India' }}" oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '').replace(/\b\w/g, char => char.toUpperCase()).replace(/\B\w/g, char => char.toLowerCase())" placeholder="Country" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number<span class="required-asterisk">*</span></label>
+            <input type="text" id="phone" name="phone" pattern="\d{10}" maxlength="10" placeholder="10 digits phone number" required>
+            <div class="error" id="phoneError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" name="email" maxlength="50" value="{{ customer.email if customer else '' }}" oninput="this.value = this.value.replace(/[^a-zA-Z0-9.@]/g, '').toLowerCase();" placeholder="Email id">
+        </div>
+            <div class="form-group-inline">
+                <div class="form-group">
+                    <label for="document">Valid Document</label>
+                    <select id="document" name="document" value="{{ customer.document if customer else '' }}">
+                        <option value="">Select</option>
+                        <option value="Aadhar card">Aadhar card</option>
+                        <option value="Voter Card">Voter Card</option>
+                        <option value="PAN card">PAN card</option>
+                        <option value="Driving License">Driving License</option>
+                        <option value="Passport">Passport</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="attachment">Upload Document</label>
+                    <input type="file" id="attachment" name="file" onchange="displayCustomerFileName(this)">
+                </div>
+                <div class="form-group">
+                    <button type="button" id="uploadBtn" onclick="uploadID()">Upload</button>
+                </div>
+            </div>
+            <div class="upload-status" id="upload-status"></div> <!-- Placeholder for the status message -->
+        <div class="form-group-checkbox">
+            <input type="checkbox" id="termsAndCondition" name="termsAndCondition" required>
+            <label for="termsAndCondition"><span class="required-asterisk">*</span> I have read and agreed to the Privacy Policy</label>
+        </div>
+        <button type="submit">Register</button>
+    </form>
+</div>
+    <script src="{{ url_for('static', filename='js/register.js') }}" defer></script>
+</body>
+</html>
+{% endblock %}

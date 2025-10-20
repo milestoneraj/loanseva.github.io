@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}Registered Admins List{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/list_admins.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/table_sort.css') }}">
+{% endblock %}
+{% block content %}
+<h2>Registered Admins</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Middle Name</th>
+                    <th>Last Name</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for admin in admins %}
+                <tr>
+                    <td>{{ admin._id }}</td>
+                    <td>{{ admin.first_name }}</td>
+                    <td>{{ admin.middle_name }}</td>
+                    <td>{{ admin.last_name }}</td>
+                    <td>{{ admin.gender }}</td>
+                    <td>{{ admin.phone }}</td>
+                    <td>{{ admin.email }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+    <script src="{{ url_for('static', filename='js/table_sort.js') }}" defer></script>
+</body>
+</html>
+{% endblock %}
+

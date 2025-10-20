@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+{% block title %}Ledger Entries Section{% endblock %}
+{% block head %}
+{{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ledger_entries.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/table_sort.css') }}">
+{% endblock %}
+{% block content %}
+        <h2>Ledger Entry Section</h2>
+        <div class="table-container">
+        <table class="ledger-tbl">
+            <thead>
+                <tr>
+                    <th>Ledger No.</th>
+                    <th>Reference ID</th>
+                    <th>Date</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Amount</th>
+                    <th>Txn Type</th>
+                    <th>Discount</th>
+                    <th>Net Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ledger in ledger_entry_details %}
+                <tr>
+                    <td>{{ ledger._id }}</td>
+                    <td>{{ ledger.reference_id }}</td>
+                    <td>{{ ledger.date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    <td>{{ ledger.from }}</td>
+                    <td>{{ ledger.to }}</td>
+                    <td>{{ ledger.amount }}</td>
+                    <td>{{ ledger.transaction_type }}</td>
+                    <td>{{ ledger.discount }}</td>
+                    <td>{{ ledger.net_bal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <div class="total">
+            {% if ledger_entry_details %}
+            {% set last_ledger = ledger_entry_details[0] %}
+            <table class="ledger_total_details">
+                <tr>
+                    <td class="field">Added Money to Wallet</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ last_ledger.added_to_wallet_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Payment from Customer</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ last_ledger.payment_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Total Debit</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹-{{ last_ledger.debit_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Total Credit</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ last_ledger.credit_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Interest Earned</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ interest_earned }}</STRONG></td>
+                </tr>
+                <tr>
+                    <td class="field">Total Concession</td>
+                    <td class="colon">:</td>
+                    <td><STRONG>₹{{ last_ledger.discount_total }}</STRONG></td>
+                </tr>
+                <tr>
+                    <hr class="separator">
+                </tr>
+                <tr>
+                    <td class="field">Net Balance</td>
+                    <td class="colon"> = </td>
+                    <td><STRONG>₹{{ last_ledger.net_bal }}</STRONG></td>
+                </tr>
+            {% endif %}
+            </table>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/table_sort.js') }}" defer></script>
+</body>
+</html>
+{% endblock %}
